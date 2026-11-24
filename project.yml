@@ -1,0 +1,75 @@
+name: FocusGuard
+options:
+  bundleIdPrefix: com.focusguard
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+
+targets:
+  FocusGuard:
+    type: application
+    platform: iOS
+    sources:
+      - FocusGuard
+      - Shared/SharedFocusStore.swift
+    info:
+      path: FocusGuard/Info.plist
+    entitlements:
+      path: FocusGuard/FocusGuard.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.focusguard.app
+        INFOPLIST_KEY_CFBundleDisplayName: FocusGuard
+    dependencies:
+      - target: FocusGuardMonitorExtension
+        embed: extensions
+      - target: FocusGuardShieldExtension
+        embed: extensions
+      - target: FocusGuardShieldAction
+        embed: extensions
+
+  FocusGuardMonitorExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - FocusGuardMonitorExtension
+      - Shared/SharedFocusStore.swift
+    info:
+      path: FocusGuardMonitorExtension/Info.plist
+    entitlements:
+      path: FocusGuardMonitorExtension/FocusGuardMonitorExtension.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.focusguard.app.monitor
+
+  FocusGuardShieldExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - FocusGuardShieldExtension
+      - Shared/SharedFocusStore.swift
+    info:
+      path: FocusGuardShieldExtension/Info.plist
+    entitlements:
+      path: FocusGuardShieldExtension/FocusGuardShieldExtension.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.focusguard.app.shield
+
+  FocusGuardShieldAction:
+    type: app-extension
+    platform: iOS
+    sources:
+      - FocusGuardShieldAction
+      - Shared/SharedFocusStore.swift
+    info:
+      path: FocusGuardShieldAction/Info.plist
+    entitlements:
+      path: FocusGuardShieldAction/FocusGuardShieldAction.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.focusguard.app.shieldaction
